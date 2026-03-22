@@ -158,6 +158,33 @@ export async function editarUsuario(id: number, data: Record<string, unknown>) {
 
 // --- Geolocalización ---
 
+export async function getHistorialGeolocalizaciones(filtros: { fechaInicio?: string; fechaFin?: string; busqueda?: string } = {}) {
+  const res = await authFetch("/api/admin/geolocalizaciones/historial", {
+    method: "POST",
+    body: JSON.stringify(filtros),
+  });
+  if (!res.ok) throw new Error("Error al obtener historial de geolocalizaciones");
+  return res.json();
+}
+
+export async function exportarLocalizacionesPDF(mes: number): Promise<Blob> {
+  const res = await authFetch("/api/admin/geolocalizaciones/exportar/pdf", {
+    method: "POST",
+    body: JSON.stringify({ mes }),
+  });
+  if (!res.ok) throw new Error("Error al exportar PDF de localizaciones");
+  return res.blob();
+}
+
+export async function exportarLocalizacionesExcel(mes: number): Promise<Blob> {
+  const res = await authFetch("/api/admin/geolocalizaciones/exportar/excel", {
+    method: "POST",
+    body: JSON.stringify({ mes }),
+  });
+  if (!res.ok) throw new Error("Error al exportar Excel de localizaciones");
+  return res.blob();
+}
+
 export async function solicitarGeolocalizacion(empleadoId: number): Promise<{ solicitudId: number }> {
   const res = await authFetch(`/api/admin/geolocalizar/${empleadoId}`, {
     method: "POST",

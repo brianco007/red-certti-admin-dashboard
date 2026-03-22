@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth-context";
 import {
   ClipboardList,
   Users,
+  MapPin,
   LogOut,
   Menu,
   X,
@@ -15,6 +16,7 @@ import {
 
 const navItems = [
   { href: "/dashboard/registros", label: "Registros", icon: ClipboardList },
+  { href: "/dashboard/localizaciones", label: "Localizaciones", icon: MapPin },
   { href: "/dashboard/usuarios", label: "Usuarios", icon: Users },
 ];
 

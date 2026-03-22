@@ -47,3 +47,21 @@ export interface GeolocalizarResultado {
   precisionMetros?: number;
   ubicacion?: string;
 }
+
+export interface HistorialGeolocalizacion {
+  id: number;
+  estado: "PENDIENTE" | "EXPIRADA" | "RESPONDIDA";
+  adminId: number;
+  adminNombre: string;
+  adminIdentificacion: string;
+  empleadoId: number;
+  empleadoNombre: string;
+  empleadoIdentificacion: string;
+  latitud?: number | null;
+  longitud?: number | null;
+  precisionMetros?: number | null;
+  ubicacion?: string | null;
+  fechaSolicitud: string;
+  fechaRespuesta?: string | null;
+  mensajeError?: string | null;
+}
